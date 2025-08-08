@@ -1,0 +1,187 @@
+# ADHD Task App – Cursor Project Rule
+
+**cursorrule**
+
+ This document must be treated as the primary reference for all development and communication in this project.
+ - Figma design is always the final source of truth.
+ - All code/terminal commands provided must be Windows-compatible (not Mac/Linux).
+ Always use Figma MCP to fetch designs from FIgma
+
+---
+
+## **About the App**
+
+AI-powered task manager for ADHDers to make their day-to-day like a neurotypical!  
+Features: AI-driven subtasking & time estimates, reminders, focus timers, and ADHD-friendly UI.
+
+---
+
+## **Figma & Resources**
+
+- **Figma File:** https://www.figma.com/design/LDFaKnomT0I4F5iNMiUpZq/Noro?node-id=0-1&p=f&t=iw7G3BinAModnCAX-0
+    - **Figma design must be followed 1:1 (pixel-perfect).**
+    - If Figma and README.md ever differ, follow Figma.
+- **Contact:** [Your Name, Email]
+
+---
+
+## **Development Guidelines for Cursor/AI**
+
+- This file is a **cursorrule**: Always reference this file before taking any development action.
+- **If any details are missing/unclear, you must**:
+    - Ask the project owner for userflows and requirements for that feature before building.
+    - Confirm userflows, UI behavior, and edge cases.
+- Never invent, assume, or add any features or UX not specified in Figma or by the owner.
+- All CLI/code/terminal instructions must be **Windows-specific** (use PowerShell, `cmd`, or Windows file paths/syntax).
+
+---
+
+## **Sitemap**
+
+### Home
+- Tasks
+  - Calendar view
+    - New Task
+      - Task name
+      - Task time & date
+      - Subtasks (Manual + AI)
+      - Estimated time (Manual + AI)
+      - Task Tag
+      - Task reminder
+      - Note
+  - Brain Dump
+
+### Focus
+- Focus timer
+- Pomodoro timer
+
+### My Profile
+- Edit profile
+- Task stats
+- Manage notifications
+
+---
+
+## **Core Features**
+
+- **Auth:** Clerk (Sign up/in/out)
+- **Task Management:** Create, edit, delete, reorder tasks
+- **AI Sub-task Creation:** Gemini 2.5 Flash
+- **AI Time Estimation:** Gemini 2.5 Flash
+- **Brain Dump:** Gemini 2.5 Flash
+- **Reminders:** Task notifications
+- **Focus/Pomodoro Timer**
+- **Task Stats & Settings**
+- **Accessibility:** WCAG AA compliance
+- **Single User Only**
+- **Supabase:** Database
+- **Clerk:** Authentication
+- **Vercel:** Deployment
+
+---
+
+## **Tech Stack**
+
+- **Frontend:** Next.js (React, App Router), Tailwind CSS
+- **Backend:** Next.js API routes, Supabase
+- **AI:** Gemini 2.5 Flash (for all AI features)
+- **Auth:** Clerk
+- **Deployment:** Vercel
+
+---
+
+## **Backend API Endpoints**
+
+### **Authentication & Profile**
+- ✅ `POST /api/profile` - Create user profile (implemented)
+- ✅ `GET /api/profile` - Get user profile (implemented)
+- 🔄 `PUT /api/profile` - Update user profile (todo)
+
+### **Task Management (CRUD)**
+- ✅ `GET /api/tasks` - Fetch all user tasks (implemented)
+- ✅ `POST /api/tasks` - Create new task with subtasks (implemented)
+- 🔄 `PUT /api/tasks/[taskId]` - Update existing task (implemented)
+- 🔄 `DELETE /api/tasks/[taskId]` - Delete task (implemented)
+- 🔄 `PATCH /api/tasks/reorder` - Reorder tasks manually (implemented)
+
+### **Subtask Management**
+- 🔄 `POST /api/tasks/[taskId]/subtasks` - Create new subtask (implemented)
+- 🔄 `PUT /api/subtasks/[subtaskId]` - Update subtask (implemented)
+- 🔄 `DELETE /api/subtasks/[subtaskId]` - Delete subtask (implemented)
+
+### **AI-Powered Features**
+- 🔄 `POST /api/ai/generate-subtasks` - AI generate subtasks (implemented)
+- 🔄 `POST /api/ai/estimate-time` - AI estimate task time (implemented)
+- 🔄 `POST /api/ai/process-braindump` - AI process brain dump (todo - later)
+
+### **Focus Sessions & Stats**
+- 🔄 `POST /api/focus-sessions` - Save focus/pomodoro session (todo)
+- 🔄 `GET /api/stats` - Get user task/focus statistics (todo)
+
+### **Database Schema**
+**Tables:**
+- `profiles` (id: text, full_name, avatar_url, created_at)
+- `tasks` (id: uuid, user_id: text, title, task_type, due_date, estimated_time, reminder_date, tag, notes, is_completed, is_archived, display_order, created_at)
+- `subtasks` (id: uuid, task_id: uuid, title, estimated_time, is_completed, created_at)
+- `focus_sessions` (id: uuid, user_id: text, session_type, duration_minutes, start_time, end_time, created_at)
+
+**Task Types:**
+- `anyday` - No specific date/time
+- `scheduled` - Specific date and time
+- `anytime` - Specific date, no time
+
+---
+
+## **Design & Accessibility**
+
+- Figma is law: every component and layout must match Figma exactly.
+- Responsive (desktop + mobile per Figma).
+- Accessibility: WCAG AA (contrast, keyboard navigation, ARIA).
+- No dark patterns. ADHD-friendly only.
+
+---
+
+## **Workflow & Requirements for Cursor/AI**
+
+1. Always **check Figma first** before implementing any screen/feature.
+2. If anything is ambiguous or missing:
+    - **Pause and ask me for userflow, requirements, and edge cases.**
+    - Get approval before building.
+3. Scaffold project structure based on the above sitemap and Figma navigation.
+4. Use Gemini 2.5 Flash API for all AI-powered flows.
+5. Integrate Clerk for auth and Supabase for database.
+6. All code/CLI instructions must be Windows-specific.
+7. Accessibility is mandatory.
+8. Codebase must be clean, modular, and documented.
+
+---
+
+## **Instructions to Cursor/AI**
+
+- Always reference this **cursorrule** for every decision.
+- Figma design takes precedence over all written docs.
+- Ask the owner if anything is unclear or not fully specified.
+- Use only Windows-compatible commands, code, and instructions.
+
+---
+
+## **Contact**
+
+- Project owner: [Your Name, Email]
+- Figma: [your Figma link]
+
+---
+
+## **To Do Before Start**
+
+- [ ] Fill in Figma link/contact info
+- [ ] Name Figma frames for easier navigation (recommended)
+- [ ] Confirm Supabase and Clerk setup
+- [ ] Share Gemini API keys if needed
+- [ ] Review sitemap with owner
+
+---
+
+**TL;DR:**  
+This README is a **cursorrule**. Figma is law. Ask for details if unsure. Use Windows commands. Never assume.
+
